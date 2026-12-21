@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宇.涵 · 信息安全专业教师个人主页</title>
+  <meta name="description" content="郑州信息科技职业学院信息安全技术应用专业教师宇.涵的个人主页：深耕信息安全 12 年，专注网络攻防、Web 安全与等级保护教学与实战。">
+  <meta name="author" content="宇.涵">
+  <meta name="theme-color" content="#05070f">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="宇.涵 · 信息安全专业教师个人主页">
+  <meta property="og:description" content="郑州信息科技职业学院信息安全技术应用专业教师宇.涵的个人主页：深耕信息安全 12 年，专注网络攻防、Web 安全与等级保护教学与实战。">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preload" as="image" href="images/avatar.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 全局 3D 流体粒子背景 -->
+  <div class="bg-scene" aria-hidden="true">
+    <canvas id="fluidCanvas"></canvas>
+  </div>
+
+  <!-- 彩虹碎颗粒流光拖尾 -->
+  <canvas id="trailCanvas" aria-hidden="true"></canvas>
+  <div id="cursorAura" aria-hidden="true">
+    <i></i>
+    <svg class="sword-cursor" viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="swordBladeA" x1="43" y1="5" x2="24" y2="19" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#f4fdff"/>
+          <stop offset=".38" stop-color="#8ff0ff"/>
+          <stop offset="1" stop-color="#2a8dff"/>
+        </linearGradient>
+        <linearGradient id="swordBladeB" x1="43" y1="5" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7ee9ff"/>
+          <stop offset=".45" stop-color="#2f8cff"/>
+          <stop offset="1" stop-color="#153c9e"/>
+        </linearGradient>
+        <linearGradient id="swordHilt" x1="18" y1="17" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#e8f6ff"/>
+          <stop offset=".45" stop-color="#6f9cf2"/>
+          <stop offset="1" stop-color="#12285e"/>
+        </linearGradient>
+        <linearGradient id="swordGrip" x1="23" y1="23" x2="17" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#2a4f9b"/>
+          <stop offset="1" stop-color="#0b1738"/>
+        </linearGradient>
+        <radialGradient id="swordGem" cx=".38" cy=".32" r=".78">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".32" stop-color="#9af5ff"/>
+          <stop offset=".68" stop-color="#2f9bff"/>
+          <stop offset="1" stop-color="#0e3fae"/>
+        </radialGradient>
+        <radialGradient id="swordCoreGem" cx=".4" cy=".35" r=".72">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".5" stop-color="#7ff0ff"/>
+          <stop offset="1" stop-color="#1d78ff"/>
+        </radialGradient>
+      </defs>
+
+      <!-- 剑身：双切面蓝宝石晶体 -->
+      <polygon points="43,5 23.8,18.6 26.6,21.5" fill="url(#swordBladeA)"/>
+      <polygon points="43,5 26.6,21.5 29.6,24.4" fill="url(#swordBladeB)"/>
+      <polyline points="43,5 26.6,21.5" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width=".9" stroke-linecap="round"/>
+      <polygon points="43,5 41.2,9.6 39.2,7.8" fill="#ffffff" fill-opacity=".82"/>
+      <polygon points="28.2,18.3 26.6,21.5 24.6,19.4" fill="#eaffff" fill-opacity=".55"/>
+
+      <!-- 护手 -->
+      <polygon points="20.8,16.2 17.8,19.2 29.0,30.4 32.0,27.4" fill="url(#swordHilt)"/>
+      <polyline points="19.3,17.7 30.5,28.9" fill="none" stroke="#dff5ff" stroke-opacity=".65" stroke-width=".8"/>
+
+      <!-- 握柄 -->
+      <line x1="22.8" y1="23.2" x2="17.0" y2="29.0" stroke="url(#swordGrip)" stroke-width="4.2" stroke-linecap="round"/>
+      <line x1="22.4" y1="23.0" x2="17.6" y2="27.8" stroke="#79b8ff" stroke-opacity=".55" stroke-width=".8" stroke-linecap="round"/>
+      <line x1="20.1" y1="25.7" x2="19.0" y2="24.6" stroke="#8fd0ff" stroke-opacity=".5" stroke-width=".7"/>
+      <line x1="18.7" y1="27.1" x2="17.6" y2="26.0" stroke="#8fd0ff" stroke-opacity=".5" stroke-width=".7"/>
+
+      <!-- 护手中央宝石 -->
+      <polygon points="24.5,20.6 26.4,23.5 23.5,25.4 21.6,22.5" fill="url(#swordCoreGem)" stroke="#d9fbff" stroke-opacity=".6" stroke-width=".5"/>
+
+      <!-- 剑柄尾部宝石 -->
+      <polygon points="16.4,27.2 20.4,31.2 16.4,35.2 12.4,31.2" fill="url(#swordGem)" stroke="#d8fbff" stroke-opacity=".72" stroke-width=".7"/>
+      <polygon points="16.4,28.7 18.9,31.2 16.4,33.7 13.9,31.2" fill="#ffffff" fill-opacity=".38"/>
+
+      <!-- 碎晶星芒 -->
+      <polygon points="37.5,13.5 38.3,15.7 40.5,16.5 38.3,17.3 37.5,19.5 36.7,17.3 34.5,16.5 36.7,15.7" fill="#dffaff" fill-opacity=".85"/>
+      <circle cx="15.2" cy="22.4" r=".9" fill="#bff3ff" fill-opacity=".85"/>
+      <circle cx="34.2" cy="30.2" r=".7" fill="#9fe6ff" fill-opacity=".7"/>
+    </svg>
+  </div>
+
+  <!-- =========================================================
+       顶部导航
+       ========================================================= -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" aria-label="宇.涵 · 返回首页">
+        <span class="brand-mark">YH</span>
+        <span class="brand-name">宇.涵<em>SEC</em></span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#hero" class="active">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#skills">教学方向</a>
+        <a href="#stats">专业沉淀</a>
+        <a href="#quiz">趣味挑战</a>
+        <a href="#contact">联系交流</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="打开快速导航" aria-haspopup="dialog" aria-controls="cmdk" aria-keyshortcuts="Control+K Meta+K" title="快速导航 (Ctrl + K 或 /)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span class="cmd-label">快速导航</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="展开菜单"
+          aria-expanded="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <span class="nav-progress" aria-hidden="true"><i id="scrollProgress"></i></span>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
+      <a href="#hero">首页</a>
+      <a href="#about">关于我</a>
+      <a href="#skills">教学方向</a>
+      <a href="#stats">专业沉淀</a>
+      <a href="#quiz">趣味挑战</a>
+      <a href="#contact">联系交流</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+  <!-- =========================================================
+       首屏 Hero
+       ========================================================= -->
+  <section class="hero" id="hero">
+    <div class="hero-mask" aria-hidden="true"></div>
+
+    <div class="wrap hero-grid">
+      <span class="hero-watermark" aria-hidden="true">SEC</span>
+      <div class="hero-copy">
+        <span class="hero-eyebrow reveal">
+          <i class="pulse-dot" aria-hidden="true"></i>
+          <span>郑州信息科技职业学院 · 信息安全专业教师</span>
+        </span>
+
+        <div class="hero-id reveal">
+          <span class="hero-avatar">
+            <img src="images/avatar.jpg" alt="宇.涵的头像" width="92" height="92" decoding="async" fetchpriority="high">
+            <span class="avatar-sign" aria-hidden="true">♏</span>
+          </span>
+          <h1 class="hero-title">宇.涵</h1>
+        </div>
+
+        <div class="hero-role reveal">
+          <i aria-hidden="true"></i>
+          <span>信息安全专业教师 · 深耕信息安全 12 年</span>
+        </div>
+
+        <p class="hero-lead reveal">
+          十二年一线实践与教学沉淀，把真实攻防经验带进课堂。<br>
+          一名专注<span class="hl">网络攻防、Web 安全与等级保护</span>的信息安全专业教师。
+          <span class="typed-line">当前讲授与研究方向：<span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span></span>
+        </p>
+
+        <div class="hero-meta reveal">
+          <span class="meta-pill"><b>身份</b><span>信息安全专业教师</span></span>
+          <span class="meta-pill"><b>深耕</b><span>信息安全 12 年 · 攻防与合规</span></span>
+          <span class="meta-pill"><b>院校</b><span>郑州信息科技职业学院</span></span>
+        </div>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#skills">
+            <span>查看教学方向</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <span>联系交流</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3D 终端舞台 -->
+      <div class="hero-visual reveal" id="heroVisual">
+        <div class="stage-3d" id="stage3d">
+          <span class="stage-glow" aria-hidden="true"></span>
+
+          <!-- 天蝎座 3D 粒子空间形象 -->
+          <div class="scorpio-stage">
+            <canvas id="scorpioCanvas" aria-label="天蝎座 3D 白色线条与发散粒子空间形象"></canvas>
+            <span class="scorpio-tag">♏ SCORPIO <i>·</i> 天蝎座</span>
+            <span class="scorpio-sub">ANTARES <i>·</i> 心宿二</span>
+            <span class="scorpio-date">10.24 — 11.22</span>
+          </div>
+
+          <div class="console console-mini" aria-label="教师档案终端速览">
+            <div class="console-bar">
+              <i aria-hidden="true"></i>
+              <i aria-hidden="true"></i>
+              <i aria-hidden="true"></i>
+              <span class="console-title">yu_han@sec ~ %</span>
+            </div>
+            <div class="console-body"><span class="cmt"># 教师档案 · 终端速览</span>
+<span class="prompt">➜</span> <span class="cmd">whoami</span>
+yu_han · 信息安全专业教师
+
+<span class="prompt">➜</span> <span class="cmd">./status --secure</span>
+<span class="ok">[ OK ]</span> 深耕 12 年 · 教学与实战并行<span class="term-cursor">▍</span></div>
+          </div>
+
+          <span class="chip chip-1" aria-hidden="true"><span>等保 2.0</span></span>
+          <span class="chip chip-2" aria-hidden="true"><span>攻防靶场</span></span>
+          <span class="chip chip-3" aria-hidden="true"><span>Wireshark</span></span>
+          <span class="chip chip-4" aria-hidden="true"><span>Burp Suite</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键词滚动横幅 -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>网络攻防 <i>✦</i> Web 安全 <i>✦</i> 等级保护 <i>✦</i> 安全运营 <i>✦</i> 实战育人 <i>✦</i> 合规守正 <i>✦</i> 12 年深耕 <i>✦</i></span>
+      <span>网络攻防 <i>✦</i> Web 安全 <i>✦</i> 等级保护 <i>✦</i> 安全运营 <i>✦</i> 实战育人 <i>✦</i> 合规守正 <i>✦</i> 12 年深耕 <i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       01 个人简介
+       ========================================================= -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">01</span>
+        <h2 class="sec-title">个人简介</h2>
+        <span class="sec-kicker">ABOUT</span>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <blockquote class="about-quote reveal">
+        十二年深耕信息安全，我始终相信：<strong>先理解攻击，再谈防御</strong>；把真实战场搬进课堂，让每一次实验都对应真实风险。
+      </blockquote>
+
+      <div class="about">
+        <div class="about-main reveal">
+          <div class="about-text">
+            <p>
+              我是<strong>郑州信息科技职业学院</strong>信息安全技术应用专业的<strong>宇.涵</strong>，
+              一名在信息安全领域<strong>深耕十二年的专业教师</strong>。
+              十二年来，从一线安全实践走到三尺讲台，我始终把
+              <span class="hl">“先理解攻击，再谈防御”</span>
+              作为教学与研究的底层方法。
+            </p>
+
+            <p>
+              课堂上，我主讲计算机网络、Linux 运维、Web 安全、网络攻防与等级保护等核心课程，
+              并把真实项目拆解成可复现的教学案例：带学生用 DVWA 复现暴力破解与 XSS，
+              用 Burp Suite 抓包改包，用 Wireshark 逐层分析 HTTP 会话，
+              也在等保 2.0 测评与防火墙策略梳理中，让“合规”落到具体的配置与流程。
+            </p>
+
+            <p>
+              我希望学生掌握的不只是工具操作，
+              而是能把每一个漏洞的<span class="hl">成因、利用条件与修复方案</span>讲清楚，
+              在授权与隔离环境中验证结论，形成攻防并重、合规守正的职业能力。
+            </p>
+          </div>
+
+          <div class="about-facts">
+            <div class="fact">
+              <span class="fact-idx">01</span>
+              <div>
+                <h3>攻防并重</h3>
+                <p>十二年一线攻防与教学沉淀，既讲攻击链原理，也讲企业级加固与处置方案。</p>
+              </div>
+            </div>
+
+            <div class="fact">
+              <span class="fact-idx">02</span>
+              <div>
+                <h3>实战育人</h3>
+                <p>把真实项目与靶场案例带进课堂，以任务驱动、复现复盘的方式训练实战能力。</p>
+              </div>
+            </div>
+
+            <div class="fact">
+              <span class="fact-idx">03</span>
+              <div>
+                <h3>合规守正</h3>
+                <p>坚持授权测试与职业底线，将等保 2.0、风险评估与应急响应融入日常教学。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 教师个人名片（立体触感） -->
+        <div class="tilt-scene reveal">
+          <article class="tilt-card id-card" data-tilt data-tilt-max="7">
+            <div class="id-head">
+              <div class="id-avatar"><img src="images/avatar.jpg" alt="宇.涵的头像" width="54" height="54" decoding="async"></div>
+              <div class="id-title">
+                <strong>宇.涵</strong>
+                <span class="id-sub">信息安全专业教师</span>
+              </div>
+              <span class="id-badge">12 年</span>
+            </div>
+
+            <div class="id-rows">
+              <div class="id-row">
+                <span class="k">院 校</span>
+                <span class="v">郑州信息科技职业学院</span>
+              </div>
+              <div class="id-row">
+                <span class="k">专 业</span>
+                <span class="v">信息安全技术应用</span>
+              </div>
+              <div class="id-row">
+                <span class="k">方 向</span>
+                <span class="v">网络攻防 · Web 安全 · 等级保护</span>
+              </div>
+              <div class="id-row">
+                <span class="k">经 历</span>
+                <span class="v">深耕信息安全 12 年</span>
+              </div>
+            </div>
+
+            <div class="id-foot">
+              <span>SECURITY · FACULTY PROFILE</span>
+              <span>INFO SEC</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       02 教学方向
+       ========================================================= -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">02</span>
+        <h2 class="sec-title">教学方向</h2>
+        <span class="sec-kicker">TEACHING</span>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <p class="sec-lead reveal">
+        三大核心方向，贯通从<strong>攻击视角</strong>到<strong>合规治理</strong>的完整知识体系。
+        十二年经验沉淀为可落地的课程、实训与项目案例。移动鼠标，感受卡片的立体触感；轻触按下，看光晕在指尖绽放。
+      </p>
+
+      <div class="course-grid">
+        <div class="tilt-scene reveal">
+          <article class="tilt-card skill-card" data-tilt>
+            <div class="card-media">
+              <img src="images/skill-offense.jpg" alt="网络攻防与渗透测试教学方向配图" width="1942" height="1214" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="course-id">方向 01 · OFFENSE</div>
+              <h3>网络攻防与渗透测试</h3>
+              <p>
+                以攻促防，把信息收集、端口扫描、漏洞利用与后渗透拆解成完整教学链路，
+                结合 Kali 与隔离靶场讲解每一步原理及对应防守策略。
+              </p>
+              <div class="tag-row">
+                <span>Kali Linux</span>
+                <span>渗透测试</span>
+                <span>漏洞复现</span>
+                <span>攻防演练</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tilt-scene reveal">
+          <article class="tilt-card skill-card" data-tilt>
+            <div class="card-media">
+              <img src="images/skill-web.jpg" alt="Web 安全与漏洞分析教学方向配图" width="1942" height="1214" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="course-id">方向 02 · WEB SECURITY</div>
+              <h3>Web 安全与漏洞分析</h3>
+              <p>
+                围绕 OWASP Top 10 梳理 XSS、SQL 注入与文件上传等常见风险，
+                用 Burp Suite 分析请求与响应，在复现中讲清漏洞成因与修复思路。
+              </p>
+              <div class="tag-row">
+                <span>XSS</span>
+                <span>SQL 注入</span>
+                <span>Burp Suite</span>
+                <span>代码审计</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tilt-scene reveal">
+          <article class="tilt-card skill-card" data-tilt>
+            <div class="card-media">
+              <img src="images/skill-comply.jpg" alt="等级保护与安全运营教学方向配图" width="1942" height="1214" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="course-id">方向 03 · COMPLIANCE</div>
+              <h3>等级保护与安全运营</h3>
+              <p>
+                覆盖等保 2.0 定级、备案、建设整改与测评全流程，
+                结合防火墙策略、Wireshark 流量分析与日志排查，
+                培养能落地、懂合规的安全运维能力。
+              </p>
+              <div class="tag-row">
+                <span>等保 2.0</span>
+                <span>防火墙</span>
+                <span>Wireshark</span>
+                <span>应急响应</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       03 专业沉淀
+       ========================================================= -->
+  <section class="block stats" id="stats">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">03</span>
+        <h2 class="sec-title">专业沉淀</h2>
+        <span class="sec-kicker">EXPERIENCE</span>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <p class="sec-lead reveal">
+        十二年一线实践与教学积累，把经验沉淀成<strong>可验证、可传授</strong>的专业成果。
+      </p>
+
+      <div class="bento">
+        <div class="tilt-scene reveal bento-a">
+          <article class="tilt-card bento-card" data-tilt data-tilt-max="5">
+            <div class="bento-bg">
+              <img src="images/stat-lab.jpg" alt="攻防实训与教学演练配图" width="2048" height="1152" loading="lazy" decoding="async">
+            </div>
+            <div class="bento-content">
+              <span class="bento-kicker">12 YEARS · 持续深耕</span>
+              <div class="stat-num"><span data-count="12">12</span><em>年</em></div>
+              <div class="stat-label">信息安全一线实践与教学</div>
+              <p class="bento-note">十二年一线攻防实践与专业教学并行，持续跟踪技术演进与合规动态，把真实战场搬进课堂。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="tilt-scene reveal bento-b">
+          <article class="tilt-card bento-card" data-tilt data-tilt-max="5">
+            <div class="bento-bg">
+              <img src="images/stat-tools.jpg" alt="安全工具与攻防案例配图" width="2048" height="1152" loading="lazy" decoding="async">
+            </div>
+            <div class="bento-content bento-content-row">
+              <div class="stat-num"><span data-count="30">30</span><em>+</em></div>
+              <div class="bento-caption">
+                <div class="stat-label">实战与教学案例</div>
+                <p class="bento-note">沉淀靶场演练、漏洞复现与应急响应等课堂案例。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tilt-scene reveal bento-c">
+          <article class="tilt-card bento-card" data-tilt data-tilt-max="5">
+            <div class="bento-bg">
+              <img src="images/stat-major.jpg" alt="三大专业方向配图" width="2048" height="1152" loading="lazy" decoding="async">
+            </div>
+            <div class="bento-content">
+              <div class="stat-num"><span data-count="3">3</span><em>大</em></div>
+              <div class="stat-label">核心教学方向</div>
+              <div class="bento-tags"><span>攻防</span><span>Web</span><span>合规</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="tilt-scene reveal bento-d">
+          <article class="tilt-card bento-card bento-toolbox" data-tilt data-tilt-max="5">
+            <div class="bento-content">
+              <span class="bento-kicker">TOOLBOX · 教学工具链</span>
+              <h3>真实工具进入课堂</h3>
+              <div class="tool-cloud">
+                <span>Kali Linux</span>
+                <span>Burp Suite</span>
+                <span>Wireshark</span>
+                <span>DVWA</span>
+                <span>等保 2.0</span>
+                <span>防火墙</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       04 趣味挑战 · 小盾喵的安全密室
+       ========================================================= -->
+  <section class="block quiz" id="quiz">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">04</span>
+        <h2 class="sec-title">趣味挑战</h2>
+        <span class="sec-kicker">MINI CTF</span>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <p class="sec-lead reveal">
+        课堂之外来点小脑力：帮<b>小盾喵</b>打开三层安全密室，找回被藏起来的安全勋章。
+        三道小关分别考验<strong>观察、逻辑与日志追踪</strong>，预计需要 <strong>3～5 分钟</strong>，慢一点，多想一步。
+      </p>
+
+      <div class="quiz-layout">
+        <!-- 左侧：小盾喵卡通形象与进度 -->
+        <aside class="quiz-side tilt-scene reveal">
+          <div class="tilt-card quiz-mascot-card" data-tilt data-tilt-max="5">
+            <div class="quiz-mascot-art">
+              <span class="quiz-bubble" aria-hidden="true">喵～ 帮我找回勋章！</span>
+              <img src="images/challenge-mascot.png" alt="小盾喵抱着发光挂锁和能量盾牌的可爱卡通插画" width="860" height="1146" loading="lazy" decoding="async">
+            </div>
+
+            <div class="quiz-mascot-copy">
+              <span class="quiz-badge">小盾喵的安全密室</span>
+              <h3>三层锁，等你来拆</h3>
+              <p>密文、真假话、流量日志——每过一关，就会点亮一块密钥碎片。</p>
+
+              <div class="quiz-progress">
+                <div class="quiz-progress-head">
+                  <span>解谜进度</span>
+                  <b><i id="quizProgressNum">0</i> / 3</b>
+                </div>
+                <div class="quiz-progress-track" role="progressbar" aria-label="解谜进度" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="quizProgressTrack">
+                  <i id="quizProgressBar"></i>
+                </div>
+                <p class="quiz-save-note"><i aria-hidden="true"></i>进度自动保存在本机</p>
+              </div>
+
+              <div class="quiz-fragments" aria-label="密钥碎片">
+                <span class="frag" data-frag="0"><b>KEY·1</b><i>观察之钥</i></span>
+                <span class="frag" data-frag="1"><b>KEY·2</b><i>逻辑之钥</i></span>
+                <span class="frag" data-frag="2"><b>KEY·3</b><i>追踪之钥</i></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- 右侧：三道互动关卡 -->
+        <div class="quiz-panel reveal">
+          <div class="quiz-panel-top">
+            <span class="quiz-round">ROUND 01 · 3 LOCKS · TAKE YOUR TIME</span>
+            <button type="button" class="quiz-reset-mini" data-quiz-reset>↺ 重新开始</button>
+          </div>
+
+          <div class="quiz-gates">
+            <!-- 第一关：凯撒密码 -->
+            <article class="quiz-gate" data-gate="cipher">
+              <div class="gate-head">
+                <span class="gate-no">LOCK 01</span>
+                <span class="gate-type">密码破译</span>
+                <span class="gate-state">待解锁</span>
+              </div>
+              <h3>会退步的字母锁</h3>
+              <p class="gate-story">
+                门禁屏上闪着一串 4 个字母的密文。小盾喵说：它原本是一个英文单词，但每个字母都“向后走了 3 步”。把它还原出来吧：
+              </p>
+
+              <div class="cipher-strip" aria-label="密文：V D I H">
+                <span>V</span><span>D</span><span>I</span><span>H</span>
+              </div>
+
+              <div class="gate-form">
+                <label class="sr-only" for="cipherAnswer">输入解密后的英文单词</label>
+                <input id="cipherAnswer" class="gate-input" type="text" maxlength="12" placeholder="输入解密后的英文单词" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <button class="gate-submit" type="button" data-submit="cipher">解锁</button>
+              </div>
+
+              <div class="gate-foot">
+                <button class="gate-hint-btn" type="button" data-hint="cipher" aria-expanded="false">需要一点提示？</button>
+                <span class="gate-msg" data-msg="cipher" aria-live="polite"></span>
+              </div>
+              <p class="gate-hint" data-hint-box="cipher" hidden>密文 = 明文里每个字母向后移动 3 位。反过来，把 V、D、I、H 各自向前倒退 3 位，就能还原出这个英文单词。</p>
+            </article>
+
+            <!-- 第二关：真假话逻辑 -->
+            <article class="quiz-gate" data-gate="logic">
+              <div class="gate-head">
+                <span class="gate-no">LOCK 02</span>
+                <span class="gate-type">逻辑推理</span>
+                <span class="gate-state">待解锁</span>
+              </div>
+              <h3>谁说真话？谁藏了木马？</h3>
+              <p class="gate-story">
+                三只可疑数据包被小盾喵拦在防火墙前，只有一只携带恶意载荷。它们各说了一句话，已知<strong>只有一只说了真话</strong>：
+              </p>
+
+              <ul class="logic-list">
+                <li><b>1 号包</b><span>“恶意载荷不在我身上。”</span></li>
+                <li><b>2 号包</b><span>“在 3 号包身上。”</span></li>
+                <li><b>3 号包</b><span>“2 号包在说谎。”</span></li>
+              </ul>
+
+              <div class="logic-options" role="group" aria-label="选择携带恶意载荷的数据包">
+                <button type="button" class="logic-opt" data-answer="1">1 号包</button>
+                <button type="button" class="logic-opt" data-answer="2">2 号包</button>
+                <button type="button" class="logic-opt" data-answer="3">3 号包</button>
+              </div>
+
+              <div class="gate-foot">
+                <button class="gate-hint-btn" type="button" data-hint="logic" aria-expanded="false">需要一点提示？</button>
+                <span class="gate-msg" data-msg="logic" aria-live="polite"></span>
+              </div>
+              <p class="gate-hint" data-hint-box="logic" hidden>分别假设 1 号、2 号、3 号携带恶意载荷，逐一代入三句话判断真假；哪种情况恰好只有一句真话，答案就是它。</p>
+            </article>
+
+            <!-- 第三关：日志追踪 -->
+            <article class="quiz-gate" data-gate="log">
+              <div class="gate-head">
+                <span class="gate-no">LOCK 03</span>
+                <span class="gate-type">日志追踪</span>
+                <span class="gate-state">待解锁</span>
+              </div>
+              <h3>藏在日志里的扫描者</h3>
+              <p class="gate-story">
+                小盾喵截获了一段访问日志：三个 IP 中，有一个正在批量探测敏感路径。先找出这个可疑 IP，再统计<strong>它触发了几条 404 记录</strong>：
+              </p>
+
+              <div class="log-box" role="table" aria-label="防火墙访问日志">
+                <div class="log-row log-head" role="row">
+                  <span role="columnheader">时间</span><span role="columnheader">源 IP</span><span role="columnheader">请求</span><span role="columnheader">状态</span>
+                </div>
+                <div class="log-row"><span>10:21:07</span><span>10.6.6.8</span><span>GET /login</span><span class="st ok">200</span></div>
+                <div class="log-row"><span>10:21:09</span><span>10.6.6.9</span><span>GET /about</span><span class="st ok">200</span></div>
+                <div class="log-row"><span>10:21:11</span><span>10.6.6.24</span><span>GET /index.php</span><span class="st ok">200</span></div>
+                <div class="log-row"><span>10:21:12</span><span>10.6.6.9</span><span>GET /admin</span><span class="st bad">404</span></div>
+                <div class="log-row"><span>10:21:13</span><span>10.6.6.8</span><span>GET /favicon.ico</span><span class="st bad">404</span></div>
+                <div class="log-row"><span>10:21:13</span><span>10.6.6.9</span><span>GET /admin.php</span><span class="st bad">404</span></div>
+                <div class="log-row"><span>10:21:14</span><span>10.6.6.9</span><span>GET /backup.zip</span><span class="st bad">404</span></div>
+                <div class="log-row"><span>10:21:14</span><span>10.6.6.8</span><span>POST /login</span><span class="st mid">302</span></div>
+                <div class="log-row"><span>10:21:15</span><span>10.6.6.9</span><span>GET /.git/config</span><span class="st bad">404</span></div>
+                <div class="log-row"><span>10:21:15</span><span>10.6.6.24</span><span>GET /about</span><span class="st ok">200</span></div>
+                <div class="log-row"><span>10:21:16</span><span>10.6.6.9</span><span>GET /wp-login.php</span><span class="st bad">404</span></div>
+                <div class="log-row"><span>10:21:17</span><span>10.6.6.8</span><span>GET /favicon.ico</span><span class="st bad">404</span></div>
+              </div>
+              <p class="log-note">提示：只统计发起扫描的那个 IP，别把其他 IP 的 404 也算进去。</p>
+
+              <div class="gate-form">
+                <label class="sr-only" for="logAnswer">输入该 IP 触发的 404 记录条数</label>
+                <input id="logAnswer" class="gate-input" type="text" inputmode="numeric" maxlength="8" placeholder="输入 404 记录条数" autocomplete="off" spellcheck="false">
+                <button class="gate-submit" type="button" data-submit="log">解锁</button>
+              </div>
+
+              <div class="gate-foot">
+                <button class="gate-hint-btn" type="button" data-hint="log" aria-expanded="false">需要一点提示？</button>
+                <span class="gate-msg" data-msg="log" aria-live="polite"></span>
+              </div>
+              <p class="gate-hint" data-hint-box="log" hidden>先看哪个 IP 在短时间内连续请求 /admin、/backup.zip、/.git/config、/wp-login.php 这类敏感路径，再只数它的 404。</p>
+            </article>
+          </div>
+
+          <!-- 通关奖励 -->
+          <div class="quiz-win" id="quizWin" aria-live="polite">
+            <div class="quiz-win-art">
+              <img src="images/challenge-win.png" alt="小盾喵举着盾牌勋章欢呼庆祝的可爱卡通插画" width="560" height="560" decoding="async">
+            </div>
+            <div class="quiz-win-copy">
+              <span class="quiz-win-tag">ALL LOCKS OPENED</span>
+              <h3>安全勋章到手！</h3>
+              <p>
+                你帮小盾喵找回了勋章：先观察密文，再验证逻辑，最后从日志里锁定异常。
+                这正是安全分析最常用的三步——<strong>观察、推理、验证</strong>。
+              </p>
+              <div class="quiz-win-actions">
+                <span class="quiz-win-medal">★ 观察力 · 逻辑力 · 追踪力 +1</span>
+                <button type="button" class="quiz-reset" data-quiz-reset>再挑战一次</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       05 联系交流
+       ========================================================= -->
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">05</span>
+        <h2 class="sec-title">联系交流</h2>
+        <span class="sec-kicker">CONTACT</span>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="tilt-scene reveal">
+        <div class="tilt-card contact-card" data-tilt data-tilt-max="4">
+          <p class="contact-lead">
+            课程建设、实训指导、项目合作或安全技术交流，欢迎在<em>校园与课堂</em>内外一起探讨。
+          </p>
+
+          <div class="contact-rows">
+            <div class="crow">
+              <span class="k">身 份</span>
+              <span class="v">信息安全专业教师</span>
+            </div>
+
+            <div class="crow">
+              <span class="k">院 校</span>
+              <span class="v">郑州信息科技职业学院</span>
+            </div>
+
+            <div class="crow">
+              <span class="k">专 业</span>
+              <span class="v">信息安全技术应用</span>
+            </div>
+
+            <div class="crow">
+              <span class="k">方 向</span>
+              <span class="v">网络攻防 · Web 安全 · 等级保护</span>
+            </div>
+          </div>
+
+          <div class="tag-row">
+            <span>课程建设</span>
+            <span>实训指导</span>
+            <span>项目交流</span>
+            <span>技术分享</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- =========================================================
+       页脚
+       ========================================================= -->
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 宇.涵 · 郑州信息科技职业学院 信息安全技术应用</span>
+      <span class="foot-shortcut">按 <kbd>Ctrl</kbd><kbd>K</kbd> 快速导航</span>
+      <span>攻防并重 · 实战育人 · 合规守正</span>
+    </div>
+  </footer>
+
+  <!-- 桌面端章节导航轨 -->
+  <aside class="section-rail" aria-label="页面章节快捷导航">
+    <a href="#hero" class="is-active" aria-current="location"><span>首页</span></a>
+    <a href="#about"><span>关于我</span></a>
+    <a href="#skills"><span>教学方向</span></a>
+    <a href="#stats"><span>专业沉淀</span></a>
+    <a href="#quiz"><span>趣味挑战</span></a>
+    <a href="#contact"><span>联系交流</span></a>
+  </aside>
+
+  <!-- 回到首页 -->
+  <a class="back-home" id="backHome" href="#hero" aria-label="回到首页" title="回到首页">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <path d="M6 11l6-6 6 6"/>
+    </svg>
+  </a>
+
+  <!-- 快速导航命令面板 -->
+  <div class="cmdk" id="cmdk" hidden>
+    <div class="cmdk-veil" data-cmdk-close></div>
+    <div class="cmdk-panel" role="dialog" aria-modal="true" aria-labelledby="cmdkTitle">
+      <div class="cmdk-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="cmdkInput" class="cmdk-input" type="text" placeholder="搜索板块，快速跳转…" autocomplete="off" spellcheck="false" aria-controls="cmdkList">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmdk-meta">
+        <span id="cmdkTitle">快速导航</span>
+        <span id="cmdkCount">6 个板块</span>
+      </div>
+      <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="页面板块">
+        <button type="button" class="cmdk-item is-active" role="option" aria-selected="true" data-target="#hero" data-keywords="首页 home 首屏 宇涵 教师 个人主页">
+          <span class="cmdk-idx">01</span>
+          <span class="cmdk-copy"><b>首页</b><i>回到首屏 · 宇.涵</i></span>
+          <span class="cmdk-arrow" aria-hidden="true">↵</span>
+        </button>
+        <button type="button" class="cmdk-item" role="option" aria-selected="false" data-target="#about" data-keywords="关于我 个人简介 简介 教师 12年 名片 教学理念">
+          <span class="cmdk-idx">02</span>
+          <span class="cmdk-copy"><b>关于我</b><i>个人简介 · 十二年教学与实战</i></span>
+          <span class="cmdk-arrow" aria-hidden="true">↵</span>
+        </button>
+        <button type="button" class="cmdk-item" role="option" aria-selected="false" data-target="#skills" data-keywords="教学方向 课程 攻防 渗透 Web 安全 等级保护 等保 合规">
+          <span class="cmdk-idx">03</span>
+          <span class="cmdk-copy"><b>教学方向</b><i>网络攻防 · Web 安全 · 等级保护</i></span>
+          <span class="cmdk-arrow" aria-hidden="true">↵</span>
+        </button>
+        <button type="button" class="cmdk-item" role="option" aria-selected="false" data-target="#stats" data-keywords="专业沉淀 数据 成果 案例 工具链 工具箱">
+          <span class="cmdk-idx">04</span>
+          <span class="cmdk-copy"><b>专业沉淀</b><i>12 年 · 30+ 案例 · 教学工具链</i></span>
+          <span class="cmdk-arrow" aria-hidden="true">↵</span>
+        </button>
+        <button type="button" class="cmdk-item" role="option" aria-selected="false" data-target="#quiz" data-keywords="趣味挑战 小游戏 练习 CTF 小盾喵 密室 答题 密码 日志">
+          <span class="cmdk-idx">05</span>
+          <span class="cmdk-copy"><b>趣味挑战</b><i>小盾喵的安全密室 · 三层解谜</i></span>
+          <span class="cmdk-arrow" aria-hidden="true">↵</span>
+        </button>
+        <button type="button" class="cmdk-item" role="option" aria-selected="false" data-target="#contact" data-keywords="联系交流 联系 课程建设 实训 项目 合作 技术分享">
+          <span class="cmdk-idx">06</span>
+          <span class="cmdk-copy"><b>联系交流</b><i>课程建设 · 实训指导 · 技术分享</i></span>
+          <span class="cmdk-arrow" aria-hidden="true">↵</span>
+        </button>
+      </div>
+      <div class="cmdk-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 跳转</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
